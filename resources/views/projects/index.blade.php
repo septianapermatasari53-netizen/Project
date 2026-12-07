@@ -8,10 +8,17 @@
 
 <div class="row">
     @foreach($projects as $project)
+    @php
+        $imgSrc = $project->image
+            ? (\Illuminate\Support\Str::startsWith($project->image, ['http://', 'https://'])
+                ? $project->image
+                : asset('storage/' . ltrim($project->image, '/')))
+            : 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80';
+    @endphp
     <div class="col-md-4 mb-4 d-flex align-items-stretch">
         <div class="card h-100 shadow-sm border-0 border-red-custom w-100">
             <!-- Gambar Proyek IT -->
-            <img src="{{ $project->image }}" class="card-img-top bg-light" alt="{{ $project->name }}" style="height: 190px; object-fit: cover;">
+            <img src="{{ $imgSrc }}" class="card-img-top bg-light" alt="{{ $project->name }}" style="height: 190px; object-fit: cover;">
             
             <div class="card-body bg-white d-flex flex-column p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
